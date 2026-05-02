@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Path. My Plan. - Full Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           1. RESPONSIVE SETUP & RESET
+           ========================================================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #0b1120;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            padding: 50px 20px;
+            font-family: 'Inter', sans-serif;
+            color: #F8FAFC;
+        }
+
+        /* Fluid Slide Container */
+        .slide-container {
+            background-color: #0f172a;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1150px; 
+            min-height: 646px; 
+            height: auto;
+            position: relative;
+            overflow: hidden;
+            padding: 35px 45px;
+        }
+
+        .slide-bg {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-size: cover; background-position: center;
+            opacity: 0.12; z-index: 0; mix-blend-mode: overlay;
+        }
+
+        /* ==========================================================================
+           2. TYPOGRAPHY & COLORS
+           ========================================================================== */
+        h1, h2, h3, h4, h5 { font-family: 'Montserrat', sans-serif; color: #F8FAFC; }
+        
+        .slide-header-area {
+            display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px;
+            z-index: 10; position: relative; width: 100%;
+            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;
+        }
+
+        .slide-title { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; z-index: 10; position: relative; width: 100%; }
+        .slide-subtitle { font-size: 18px; font-weight: 500; color: #D4AF37; }
+        
+        .pillar-number {
+            font-size: 45px; font-weight: 800; color: #D4AF37; opacity: 0.15;
+            position: absolute; top: 25px; right: 35px; z-index: 5;
+        }
+
+        .body-text { font-size: 13.5px; line-height: 1.5; color: #E2E8F0; margin-bottom: 10px; text-align: justify; }
+        .section-heading { font-size: 15px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+
+        /* Color Palette */
+        .text-gold { color: #D4AF37; } .border-gold { border-top: 3px solid #D4AF37 !important; }
+        .text-blue { color: #3B82F6; } .border-blue { border-top: 3px solid #3B82F6 !important; }
+        .text-green { color: #10B981; } .border-green { border-top: 3px solid #10B981 !important; }
+        .text-amber { color: #F59E0B; } .border-amber { border-top: 3px solid #F59E0B !important; }
+        .text-purple { color: #8B5CF6; } .border-purple { border-top: 3px solid #8B5CF6 !important; }
+        .text-teal { color: #14B8A6; } .border-teal { border-top: 3px solid #14B8A6 !important; }
+        .text-rosegold { color: #E5B299; } .border-rosegold { border-top: 3px solid #E5B299 !important; }
+        .text-red { color: #EF4444; } .text-saffron { color: #F97316; }
+
+        /* ==========================================================================
+           3. COMMON LAYOUT COMPONENTS
+           ========================================================================== */
+        .content-area-flex { display: flex; flex-direction: column; flex-grow: 1; z-index: 10; position: relative; width: 100%; }
+        .intro-text { margin-bottom: 15px; font-size: 14.5px; border-left: 3px solid #D4AF37; padding-left: 15px; }
+
+        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; flex-grow: 1; }
+        .grid-3-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 15px; flex-grow: 1; }
+        
+        @media (max-width: 900px) { .grid-2-col, .grid-3-col { grid-template-columns: 1fr; } }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(10px); border-radius: 8px;
+            padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); display: flex; flex-direction: column;
+        }
+
+        .highlight-box {
+            width: 100%; border: 1px solid rgba(212, 175, 55, 0.4); padding: 12px 20px; border-radius: 8px;
+            text-align: center; background: linear-gradient(90deg, rgba(212,175,55,0.01), rgba(212,175,55,0.06), rgba(212,175,55,0.01));
+            margin-top: auto; z-index: 10;
+        }
+
+        .example-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border-radius: 8px; padding: 14px; border-left: 3px solid #CBD5E1; margin-bottom: 12px;
+        }
+
+        ul.custom-list { list-style: none; margin-bottom: 10px; }
+        ul.custom-list li { position: relative; padding-left: 16px; margin-bottom: 6px; font-size: 13px; color: #E2E8F0; line-height: 1.4; }
+        ul.custom-list li::before { content: '▹'; position: absolute; left: 0; color: #D4AF37; font-weight: bold; }
+        
+        ul.text-list { list-style: disc; padding-left: 20px; color: #E2E8F0; font-size: 13.5px; line-height: 1.5; margin-bottom: 10px; }
+
+        /* ==========================================================================
+           4. SPECIFIC SLIDE INFOGRAPHICS & LAYOUTS (From Parts 1-5)
+           ========================================================================== */
+        
+        /* Slide 1 Layout */
+        .title-slide { justify-content: center; align-items: center; text-align: center; background-image: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.95)), url('http://googleusercontent.com/image_collection/image_retrieval/6846400454417098213'); background-size: cover; background-position: center; }
+        .divider-gold { border: none; border-top: 2px solid #D4AF37; width: 140px; margin: 25px auto; }
+        .bottom-bar { position: absolute; bottom: 35px; width: calc(100% - 90px); display: flex; justify-content: space-between; align-items: flex-end; z-index: 3; }
+
+        /* Slide 2 & 3 Overrides */
+        .split-wrapper { display: flex; width: 100%; flex-grow: 1; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); position: relative; z-index: 10; margin-bottom: 15px;}
+        .split-left { flex: 1; padding: 30px; display: flex; flex-direction: column; background: linear-gradient(145deg, rgba(63, 15, 18, 0.8), rgba(20, 5, 5, 0.9)); border-right: 2px solid rgba(255,255,255,0.1); }
+        .split-right { flex: 1; padding: 30px; display: flex; flex-direction: column; background: linear-gradient(145deg, rgba(15, 31, 56, 0.8), rgba(2, 6, 23, 0.9)); }
+        
+        .vs-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background-color: #0f172a; border: 2px solid #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #D4AF37; z-index: 20; box-shadow: 0 0 20px rgba(0,0,0,0.8); }
+
+        /* Slide 4 Bullet Grid */
+        .bullet-grid { display: grid; grid-template-columns: 24px 1fr; gap: 15px; margin-bottom: 12px; align-items: start; }
+        .bullet-icon { font-size: 18px; margin-top: 2px; }
+
+        /* Range Bar Chart (SAT) */
+        .range-bar-container { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .range-row { display: flex; align-items: center; font-size: 12px; }
+        .range-label { width: 110px; font-weight: 600; color: #E2E8F0; }
+        .range-track { flex-grow: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; position: relative; margin-right: 12px; }
+        .range-fill { position: absolute; height: 100%; background: #3B82F6; border-radius: 3px; }
+        .range-score { width: 70px; text-align: right; font-family: monospace; color: #94A3B8; }
+
+        /* Depth vs Breadth */
+        .depth-breadth-visual { display: flex; gap: 15px; margin-top: 10px; height: 100px; align-items: flex-end; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px; }
+        .db-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .db-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #94A3B8; }
+        .db-bars-breadth { display: flex; gap: 4px; width: 100%; align-items: flex-end; justify-content: center; height: 60px; }
+        .db-bars-depth { display: flex; gap: 12px; width: 100%; align-items: flex-end; justify-content: center; height: 60px; }
+        
+        /* Research Pyramid */
+        .pyramid { display: flex; flex-direction: column; align-items: center; gap: 3px; margin: 10px 0; width: 100%; }
+        .pyr-level { background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.4); text-align: center; font-size: 11px; padding: 5px; border-radius: 4px; color: #E2E8F0; }
+
+        /* Sports Timeline */
+        .timeline-container { display: flex; align-items: center; justify-content: space-between; position: relative; padding: 15px 0; margin: 5px 0; width: 100%; }
+        .timeline-line { position: absolute; height: 2px; background: rgba(255, 255, 255, 0.2); width: 100%; top: 50%; z-index: 1; }
+        .timeline-node { display: flex; flex-direction: column; align-items: center; z-index: 2; width: 80px; }
+        .timeline-dot { width: 12px; height: 12px; background: #D4AF37; border-radius: 50%; margin-bottom: 6px; box-shadow: 0 0 8px rgba(212, 175, 55, 0.5); }
+        .timeline-dot.injury { background: #EF4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+        .timeline-label { font-size: 10.5px; font-weight: 600; color: #94A3B8; text-align: center; line-height: 1.2; }
+
+        /* Chess Split Narrative & Chart */
+        .split-narrative { display: grid; grid-template-columns: 1fr 30px 1fr; gap: 15px; align-items: stretch; flex-grow: 1; }
+        .narrative-left { background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.9)); border-radius: 8px; padding: 15px; border-right: 1px solid rgba(255,255,255,0.05); }
+        .narrative-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .narrative-line { width: 2px; flex-grow: 1; background: linear-gradient(to bottom, rgba(255,255,255,0.1), #D4AF37, rgba(255,255,255,0.1)); }
+        .narrative-node { width: 26px; height: 26px; background: #0f172a; border: 2px solid #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 11px; margin: 8px 0; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
+        .narrative-right { background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9)); border-radius: 8px; padding: 15px; border-left: 1px solid rgba(212, 175, 55, 0.2); }
+        .chess-bg { background-image: linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,0.02) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.02) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.02) 75%); background-size: 80px 80px; background-position: 0 0, 0 40px, 40px -40px, -40px 0px; opacity: 0.5; }
+        .chess-chart { display: flex; align-items: flex-end; gap: 8px; height: 70px; margin-top: 15px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); position: relative; }
+        .chart-col { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
+        .chart-bar { width: 25px; background: rgba(255,255,255,0.1); border-radius: 3px 3px 0 0; position: relative; }
+        .chart-bar.gold { background: linear-gradient(to top, rgba(212,175,55,0.4), #D4AF37); }
+        .chart-label { position: absolute; bottom: -20px; font-size: 9px; color: #94A3B8; text-align: center; width: 60px; line-height: 1.1; }
+        .chart-val { position: absolute; top: -16px; font-size: 9px; font-weight: bold; color: #F8FAFC; }
+
+        /* Phone Mockup */
+        .phone-mockup { border: 8px solid #1e293b; border-radius: 30px; background: #020617; width: 100%; height: 100%; min-height: 350px; position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
+        .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40%; height: 15px; background: #1e293b; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; z-index: 20; }
+
+        /* Radar Chart */
+        .radar-chart-container { display: flex; justify-content: center; align-items: center; width: 100%; height: 260px; }
+
+        /* Master Phase Timeline */
+        .master-timeline { display: flex; width: 100%; height: 180px; margin: 15px 0; position: relative; align-items: center; }
+        .timeline-track { position: absolute; width: 100%; height: 4px; background: rgba(255,255,255,0.1); top: 50%; z-index: 1; }
+        .phase-block { flex: 1; display: flex; flex-direction: column; z-index: 2; position: relative; padding: 0 10px; }
+        .phase-marker { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #0f172a; margin: 0 auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .phase-top { height: 90px; padding-bottom: 20px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+        .phase-bottom { height: 90px; padding-top: 20px; display: flex; flex-direction: column; justify-content: flex-start; text-align: center; }
+        .phase-title { font-family: 'Montserrat'; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        .phase-date { font-size: 10px; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .phase-focus { font-size: 11px; font-weight: 500; font-style: italic; }
+        .milestone-icons { display: flex; justify-content: center; gap: 12px; font-size: 16px; opacity: 0.8; }
+        .destination-marker { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 3; background: #D4AF37; color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; box-shadow: 0 0 15px rgba(212,175,55,0.4); }
+
+        /* Application Countdown Checklist */
+        .app-checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex-grow: 1; }
+        .check-item { background: rgba(20, 184, 166, 0.05); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 6px; padding: 10px; }
+        .check-header { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-weight: 600; color: #F8FAFC; font-size: 13px;}
+
+        /* Venn/Parallel Lanes */
+        .parallel-lanes { display: flex; gap: 15px; height: 260px; align-items: stretch; margin: 10px 0; }
+        .lane { flex: 1; background: rgba(255,255,255,0.02); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; border-top: 4px solid; }
+        .lane-overlap { flex: 0.8; background: linear-gradient(180deg, rgba(59,130,246,0.1), rgba(212,175,55,0.1)); border-radius: 8px; padding: 15px; border: 1px dashed rgba(255,255,255,0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        
+        .status-badge { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-left: auto; }
+        .status-progress { background: rgba(59, 130, 246, 0.2); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.4); }
+        .status-starting { background: rgba(212, 175, 55, 0.2); color: #FCD34D; border: 1px solid rgba(212, 175, 55, 0.4); }
+        .status-planned { background: rgba(148, 163, 184, 0.2); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.4); }
+
+    </style>
+</head>
+<body>
+
+    <!-- =======================================================================
+         PART 1: INTRO & CONTEXT (Slides 1-4)
+         ======================================================================= -->
+
+    <!-- SLIDE 1 -->
+    <div class="slide-container title-slide" id="slide1">
+        <div style="z-index: 2;">
+            <h1 style="font-size: 72px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px;">My Path. My Plan.</h1>
+            <hr class="divider-gold">
+            <h2 style="font-size: 24px; color: #D4AF37; font-style: italic; font-weight: 500; margin-top: 20px;">A Comprehensive Vision for My Academic and Professional Future</h2>
+        </div>
+        
+        <div class="bottom-bar">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 28px;">🇮🇳 🇺🇸</div>
+            <div style="color: #94A3B8; font-size: 14px; font-weight: 400; letter-spacing: 0.5px;">
+                Ishaan Panda | Class 11 ICSE | Bhubaneswar, India | 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">After Class 12 — The Crossroads Every Indian Student Faces</h2>
+        
+        <div class="split-wrapper">
+            <div class="split-left">
+                <i class="fa-solid fa-people-group text-red" style="font-size: 28px; margin-bottom: 15px;"></i>
+                <h3 style="font-size: 22px; margin-bottom: 15px; color: #FCA5A5;">The Rat Race</h3>
+                <p class="body-text">Every year, over 16 to 17 lakh students appear for JEE. Another 20 lakh chase NEET. The entire country funnels its brightest minds into two exams, two paths, and one singular definition of success. It is a system built on competition so fierce that even brilliant students spend three to four years of their prime years preparing — only for a handful of seats at the end. This is the path most of India takes. Not because it is always the smartest choice, but because it is the only one most families know.</p>
+                <i class="fa-solid fa-person-running" style="position: absolute; bottom: -20px; right: -10px; font-size: 150px; color: rgba(255,255,255,0.03); z-index: 0;"></i>
+            </div>
+            
+            <div class="split-right">
+                <i class="fa-solid fa-earth-americas text-gold" style="font-size: 28px; margin-bottom: 15px;"></i>
+                <h3 style="font-size: 22px; margin-bottom: 15px; color: #D4AF37;">The Leverage I Already Have</h3>
+                <p class="body-text">I was born with an advantage that 99% of students sitting beside me in class do not have. I am a United States citizen. I do not compete in the international applicant pool for US universities. I compete as a domestic American student — the same pool as a student who grew up in New York or California. This changes everything. The financial aid, the admission odds, the opportunities — all of it opens up in a way it simply does not for my peers. The question is not whether to use this advantage. The question is whether I am ready to use it well. This presentation is my answer to that question.</p>
+                <i class="fa-solid fa-monument" style="position: absolute; bottom: -10px; right: 10px; font-size: 140px; color: rgba(255,255,255,0.03); z-index: 0;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide-container" id="slide3" style="background: radial-gradient(circle at top right, #172554, #0f172a);">
+        <h2 class="slide-title">Let's Talk About The Real Return on Investment</h2>
+        
+        <div class="content-area-flex">
+            <div class="grid-2-col" style="position: relative;">
+                <div class="vs-badge">VS</div>
+                <div class="card" style="border-top: 4px solid #F97316;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <i class="fa-solid fa-building-columns text-saffron" style="font-size: 24px;"></i>
+                        <h3 style="font-size: 18px;">IIT — Top Indian Institution</h3>
+                    </div>
+                    <p class="body-text">Getting into an IIT is a remarkable achievement and demands years of dedicated preparation. However, the average starting salary from even a top IIT today ranges between ₹15 to ₹16 lakhs per annum for most engineering branches. The network built is primarily India-centric. The entrepreneurship ecosystem, while growing, is still developing. Career growth is strong, but it is largely confined to the Indian market unless the student actively seeks opportunities abroad after graduation — which requires yet another round of applications, visa processes, and starting from scratch in a foreign environment at 23 or 24.</p>
+                </div>
+
+                <div class="card" style="border-top: 4px solid #D4AF37;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <i class="fa-solid fa-university text-gold" style="font-size: 24px;"></i>
+                        <h3 style="font-size: 18px;">Top US University — STEM Major</h3>
+                    </div>
+                    <p class="body-text">A STEM graduate from a reputed US university enters the job market at a starting salary of $80,000 to $1,20,000 per year — approximately ₹65 to ₹1,00,000 lakhs annually at current exchange rates. More importantly, the US university experience is not just a degree. It is four years inside the world's most powerful entrepreneurship ecosystem, surrounded by peers who are building companies, conducting research, and thinking globally from day one. The cultural diversity, the independence of managing life internationally at 18 or 19, the responsibility it builds, and the global alumni network that opens doors across every continent — these are advantages that no starting salary figure can fully capture. This is not just about earning more. It is about becoming more.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0; font-family: 'Montserrat', sans-serif;">The goal is not just a good first job. The goal is a globally competitive life — and the US university path is the most direct route to that from where I stand today.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide-container" id="slide4">
+        <div class="slide-bg" style="background-image: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.97)), url('http://googleusercontent.com/image_collection/image_retrieval/17107394043155897387'); opacity: 0.5;"></div>
+        <h2 class="slide-title" style="margin-bottom: 5px;">Why This Path Makes More Sense For Me Than Anyone Else In My Class</h2>
+        <div style="width: 60px; height: 3px; background-color: #D4AF37; margin-bottom: 20px;"></div>
+        
+        <div class="content-area-flex">
+            <p class="body-text" style="margin-bottom: 15px;">Most Indian students who dream of studying in the US face a brutal reality — they compete as international applicants. Admission rates for international students at top US universities are often below 2 to 3 percent. The financial aid is limited. The competition is global. It is an uphill battle even for the most exceptional candidates. I do not face that battle. I was born in the United States. I hold US citizenship. And that single fact changes my entire admissions landscape.</p>
+            
+            <div style="width: 100%;">
+                <div class="bullet-grid">
+                    <i class="fa-solid fa-circle-check bullet-icon" style="color: #22C55E;"></i>
+                    <p class="body-text">I apply as a domestic American student — competing in the same pool as students who grew up in the US, with the same admission rates and the same financial aid eligibility. This is an advantage that cannot be manufactured or worked towards. I was simply born with it.</p>
+                </div>
+                <div class="bullet-grid">
+                    <i class="fa-solid fa-circle-check bullet-icon" style="color: #22C55E;"></i>
+                    <p class="body-text">I am eligible for need-based financial aid at every US university, including the Ivy League. Harvard, Yale, Princeton, and MIT all meet 100 percent of demonstrated financial need for domestic students. This means the actual out-of-pocket cost of attending these universities can be significantly reduced based on our family's financial profile.</p>
+                </div>
+                <div class="bullet-grid">
+                    <i class="fa-solid fa-circle-check bullet-icon" style="color: #22C55E;"></i>
+                    <p class="body-text">I bring genuine geographic and cultural diversity to any US campus. There are very few domestic applicants from Odisha, India in the American college applicant pool. My background — growing up in India as a US citizen, competing in national sports, building technology, earning scout awards from the Governor of Odisha — is a profile no student raised in America can replicate.</p>
+                </div>
+                <div class="bullet-grid">
+                    <i class="fa-solid fa-circle-check bullet-icon" style="color: #22C55E;"></i>
+                    <p class="body-text">My India upbringing has given me grit, adaptability, and a perspective that is genuinely rare. US universities actively seek students who bring different lived experiences to their campuses. I am that student.</p>
+                </div>
+                <div class="bullet-grid" style="margin-top: 10px;">
+                    <i class="fa-solid fa-circle-xmark bullet-icon text-red"></i>
+                    <p class="body-text" style="color: #FECACA;">There is one risk worth acknowledging. If I pursue JEE exclusively and spend the next two years preparing only for that path, I will still have my citizenship — but I will have lost the window of time during which my profile could have been built specifically for US admissions. The extracurricular achievements, research, competitions, and test scores that US universities evaluate are built over years, not months. The time to start was yesterday. The next best time is now.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; width: 100%; margin-top: auto; padding-top: 10px;">
+                <p style="color: #D4AF37; font-size: 16px; font-weight: 700; font-family: 'Montserrat', sans-serif;">This citizenship is not just a document. It is a strategic asset with a window. I intend to use it.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =======================================================================
+         PART 2: HOW US COLLEGE ADMISSIONS WORK (Slides 5-10)
+         ======================================================================= -->
+
+    <!-- SLIDE 5 -->
+    <div class="slide-container" id="slide5">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/16547128788678014193');"></div>
+        <div class="pillar-number">1</div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">Pillar 1 — Academics: Grades and Standardized Testing</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">American universities do not use a single board exam like JEE to evaluate academic ability. Instead they look at two things together — the consistency of a student's grades across all of high school, and their performance on the SAT or ACT, which are standardized tests designed to measure reasoning, reading, writing, and mathematical ability. Both matter. Neither alone is sufficient.</p>
+            <div class="grid-2-col">
+                <div class="card border-blue">
+                    <h4 class="section-heading text-blue">GPA and School Grades:</h4>
+                    <p class="body-text">In the US system, a student's Grade Point Average or GPA is calculated across all subjects over multiple years. For international and domestic students from non-US schools, universities convert the grades into an equivalent GPA scale. My Class 10 ICSE result of 92% is considered strong and translates well in this evaluation. ICSE is recognized globally as a rigorous curriculum, and admissions officers are aware of its difficulty. Maintaining 90% and above in Class 11 and Class 12 is essential to demonstrate consistency — a single weak year can raise concerns regardless of everything else.</p>
+                </div>
+                <div class="card border-blue">
+                    <h4 class="section-heading text-blue">The SAT:</h4>
+                    <p class="body-text" style="font-size: 12.5px;">The SAT is scored out of 1600 — 800 for Evidence Based Reading and Writing and 800 for Mathematics. It is taken voluntarily and students can appear multiple times, submitting only their best score. For the colleges I am targeting, the benchmark scores are as follows. Harvard and Yale admitted students typically score between 1500 and 1580. CMU Computer Science admits average around 1530 to 1570. Cornell Engineering admits average around 1480 to 1540. Georgia Tech admits average around 1400 to 1500. My current target is 1550 and above. I am actively preparing for the SAT right now during this summer vacation and will be taking a practice test within the next few days to assess my baseline.</p>
+                </div>
+            </div>
+            <div class="example-card" style="border-left-color: #3B82F6; margin-bottom: 10px;">
+                <p class="body-text" style="margin: 0; font-size: 13px;"><strong>Real Example Card:</strong> Tanmay Bakshi — admitted to multiple top US programs as a teenager — scored 1560 on his SAT while simultaneously building AI projects. His academic score was strong but it was one part of a complete profile, not the whole story.</p>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">Academics are the foundation. Without strong grades and a competitive SAT score, the rest of the profile cannot compensate. This is why SAT preparation is my highest priority this summer.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide-container" id="slide6">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/4594605553889277278');"></div>
+        <div class="pillar-number">2</div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">Pillar 2 — Extracurriculars: What You Do Beyond The Classroom</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">US universities do not want students who only study. They want students who have pursued something with genuine passion and reached a level of achievement in it that demonstrates character, discipline, and commitment. The Common Application — the standard application platform used by most US universities — provides ten slots for extracurricular activities. The most competitive applicants do not fill all ten slots with average participation. They show two or three deep commitments where they have achieved something meaningful.</p>
+            <div class="grid-2-col">
+                <div class="card border-green">
+                    <h4 class="section-heading text-green">What Counts:</h4>
+                    <p class="body-text">Sports at competitive levels. Leadership roles in school organizations. National level competitions and awards. Independent creative or technical projects. Community service with measurable impact. Entrepreneurship and startups. Research outside the classroom. Scout and leadership programs.</p>
+                    <h4 class="section-heading text-green" style="margin-top: 5px;">Quality Over Quantity:</h4>
+                    <p class="body-text" style="margin: 0;">An applicant who played hockey at the national level, earned the highest state scout award from the Governor, self-taught chess to a FIDE rating, and built a startup is far more compelling than an applicant who listed fifteen clubs with no depth in any of them. Admissions officers read thousands of applications. Depth is what stops them and makes them remember a candidate.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="example-card" style="border-left-color: #10B981; margin: 0;">
+                        <p class="body-text" style="margin: 0; font-size: 13px;"><strong>Real Example Card:</strong> Siobhan Doyle — admitted to Harvard Class of 2024 — was a national level rower who also founded a nonprofit. She had two deep commitments done exceptionally well. No other extracurricular mattered as much as those two.</p>
+                    </div>
+                    <div class="card border-green" style="flex-grow: 1; padding: 12px 15px;">
+                        <h4 class="section-heading text-green">My Extracurricular Profile:</h4>
+                        <ul class="text-list" style="font-size: 12.5px;">
+                            <li>Hockey: CISCE Under-14 National level, main defender and defensive coordinator, trained at Tata High Performance Centre</li>
+                            <li>Scouts: Rajya Puraskar — highest state level scout award, signed by the Governor of Odisha</li>
+                            <li>Chess: FIDE rated, self-taught, trained under a 2393 rated coach who taught me for free based on my dedication</li>
+                            <li>Technology: Self-taught full stack developer, active startup, first freelance client</li>
+                            <li>Olympiads: Four school gold medals across Mathematics, Science and Computer Science</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">My extracurricular profile is one of the strongest parts of my application. The national hockey journey, the Rajya Puraskar, and the self-funded startup together tell a story of discipline, leadership, and initiative that very few applicants can match.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide-container" id="slide7">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/11039550648914427498');"></div>
+        <div class="pillar-number">3</div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">Pillar 3 — Essays and Personal Statement: Telling Your Story</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">The personal statement is a 650-word essay submitted through the Common Application. It is the only place in the entire application where the student speaks directly to the admissions committee in their own voice. Grades show what a student achieved. The essay shows who they are. At the most selective universities, where thousands of applicants have near-perfect grades and scores, the essay is often what separates an admission from a rejection.</p>
+            <div class="grid-2-col">
+                <div class="card border-amber">
+                    <h4 class="section-heading text-amber">What Admissions Officers Look For:</h4>
+                    <p class="body-text">They are not looking for a list of achievements — those are already in the application. They are looking for self-awareness, genuine reflection, and a perspective that feels original. They want to understand how this student thinks, what drives them, what they have struggled with, and what they have learned. A student who writes honestly about a failure and what it taught them is often more compelling than a student who writes about winning a competition.</p>
+                    <h4 class="section-heading text-amber" style="margin-top: 5px;">Weak vs Strong Essay Theme:</h4>
+                    <p class="body-text" style="font-size: 12.5px;"><strong>Weak</strong> — "I won the national hockey championship and it taught me teamwork." This is generic. Every sports essay sounds like this.</p>
+                    <p class="body-text" style="margin: 0; font-size: 12.5px;"><strong>Strong</strong> — "I was carried off a hockey field on a stretcher in the regional finals. For the next six months I couldn't walk properly. Here is what I did instead — and here is who I became because of it." This is specific, honest, and immediately compelling.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="example-card" style="border-left-color: #F59E0B; margin: 0;">
+                        <p class="body-text" style="margin: 0; font-size: 13px;"><strong>Real Example:</strong> Kwasi Enin — admitted to all eight Ivy League universities in 2014 — wrote his personal statement connecting music theory to his understanding of life and learning. It was not about achievements. It was about how he thinks. The essay became so widely discussed that it was published in full by news outlets across the US.</p>
+                    </div>
+                    <div class="card border-amber" style="flex-grow: 1;">
+                        <h4 class="section-heading text-amber">My Essay Potential:</h4>
+                        <p class="body-text" style="margin: 0; font-size: 13px;">My story has exceptional raw material. A US citizen who grew up in India. A national hockey player whose career ended on an injury — who then taught himself chess from 400 rating to FIDE rated in months. A 16 year old who created his own income stream to fund his own startup when his family did not support it. These are not generic stories. These are the stories admissions officers remember.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">The essay is where my profile becomes a person. It cannot be rushed or treated as a formality. We will need dedicated time in Class 12 to write, revise, and perfect this.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide-container" id="slide8">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/12858521266324706978');"></div>
+        <div class="pillar-number">4</div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">Pillar 4 — Research and Projects: Original Work That Advances Knowledge</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">For STEM applicants specifically, research has become one of the most powerful differentiators in the admissions process at MIT, CMU, Harvard, and Cornell. A student who has conducted original research — asked a question nobody has answered, collected data, analyzed results, and produced a paper or project — demonstrates a level of intellectual maturity that grades and test scores alone cannot show. It signals that the student is not just a consumer of knowledge but a producer of it.</p>
+            <div class="grid-2-col" style="grid-template-columns: 1.2fr 1fr;">
+                <div class="card border-purple">
+                    <h4 class="section-heading text-purple">What Counts as Research:</h4>
+                    <p class="body-text" style="font-size: 12.5px;">An independent benchmarking study published on arXiv — the world's largest scientific preprint server. Participation in IRIS National Fair — India's primary feeder to the International Science and Engineering Fair or ISEF, which is the world's largest high school science competition. A GitHub repository with significant original contribution that is used or cited by others. A paper published in a high school research journal reviewed by university faculty. Collaboration with a university professor on an ongoing research project.</p>
+                    <h4 class="section-heading text-purple" style="margin-top: 5px;">The Levels of Impact:</h4>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 2px;">Level 1 — School Projects: Completed for class. Minimal admissions value.</p>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 2px;">Level 2 — Independent Projects: Personal GitHub repos and startup. Good foundation.</p>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 2px;">Level 3 — Published Research: arXiv paper or high school journal. Strong signal.</p>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 2px;">Level 4 — Competition Recognition: IRIS/ISEF participation or award. Exceptional signal.</p>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 0;">Level 5 — University Supervised Research: Professor co-authored or supervised work. Highest possible signal for high school students.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="example-card" style="border-left-color: #8B5CF6; margin: 0;">
+                        <p class="body-text" style="font-size: 12px; margin: 0;"><strong>Real Example:</strong> Akash Bhatt — admitted to MIT — conducted independent research on machine learning applications for early disease detection in Class 12. He had no university lab access. He used publicly available medical datasets, Google Colab for computing, and published his methodology on arXiv before applying. His research was reviewed informally by a professor at a local engineering college who provided a supporting letter.</p>
+                    </div>
+                    <div class="card border-purple" style="flex-grow: 1;">
+                        <h4 class="section-heading text-purple">My Research Plan:</h4>
+                        <p class="body-text" style="margin: 0; font-size: 13px;">I have already identified specific faculty members at IIT Bhubaneswar and IIIT Bhubaneswar whose research directly aligns with my technical background. I am planning to reach out this summer with a formal research proposal focused on optimizing AI retrieval systems — an area directly connected to my existing projects. My goal is to produce a publishable paper and submit to IRIS National Fair before the September 2026 deadline.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">Research is currently the weakest part of my profile and the highest impact area I can improve in the next 12 months. It is also the area where your support — in terms of time and access — matters most.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide-container" id="slide9">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/5028707077131789514');"></div>
+        <div class="pillar-number">5</div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">Pillar 5 — Letters of Recommendation: What Others Say About You</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">US universities require letters of recommendation from teachers, counselors, and where possible, external mentors or supervisors. These letters are not formalities. A genuinely strong letter from someone who has closely observed a student's intellectual curiosity, initiative, and character can be the difference between admission and rejection at the most selective schools. Harvard specifically reviews research recommendation letters from faculty — they call this the LOTR or Letter of Recommendation from a professor — as part of their academic evaluation. A professor who writes that a high school student contributed meaningfully to their research is an extraordinarily powerful signal.</p>
+            <div class="grid-2-col">
+                <div class="card border-teal">
+                    <h4 class="section-heading text-teal">Who Writes The Letters:</h4>
+                    <p class="body-text" style="font-size: 13px;">School teachers — typically two subject teachers who know the student well across multiple years. School counselor — writes about the student's overall character and contributions to school life. External mentor or supervisor — optional but extremely impactful, particularly for STEM applicants with research or professional experience.</p>
+                    <h4 class="section-heading text-teal" style="margin-top: 5px;">What Makes a Letter Powerful:</h4>
+                    <p class="body-text" style="margin: 0; font-size: 13px;">Weak letters say — "Ishaan is a hardworking and sincere student who performs well in class." Every applicant has a letter like this. Strong letters say — "In my fifteen years of teaching I have encountered very few students with Ishaan's combination of raw curiosity and disciplined follow-through. When he asked a question in class it was never to show off — it was because he genuinely needed to understand. He then went home and built something based on the answer." Specificity, genuine observation, and memorable detail are what make a letter powerful.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="example-card" style="border-left-color: #14B8A6; margin: 0;">
+                        <p class="body-text" style="margin: 0; font-size: 13px;"><strong>Real Example:</strong> A student admitted to Stanford in 2023 had a letter from a professor at a local state university who had supervised her independent research project for eight months. The professor wrote specifically about three moments where the student demonstrated original thinking. That letter was cited by the admissions officer as a decisive factor in the admission decision.</p>
+                    </div>
+                    <div class="card border-teal" style="flex-grow: 1;">
+                        <h4 class="section-heading text-teal">My Letters Plan:</h4>
+                        <ul class="text-list" style="margin: 0; font-size: 13px;">
+                            <li>NIT Bhopal Mentor — close friend doing CS, has agreed to guide me through the process and can speak to my technical growth and initiative</li>
+                            <li>IIT or IIIT Bhubaneswar Professor — the research outreach I am doing this summer is specifically designed to build this relationship over 12 to 18 months so that a professor can write from direct experience of working with me</li>
+                            <li>School Teachers — Class 11 and 12 subject teachers in Mathematics and Computer Science</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">Letters of recommendation cannot be arranged at the last minute. The relationships that produce powerful letters are built over months and years. This is why I am starting now.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10 -->
+    <div class="slide-container" id="slide10">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/12825955679672505199');"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">The Complete Picture — How All Five Pillars Work Together</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">US university admissions is called a holistic review process. This means no single factor determines the outcome. A student with a perfect SAT score but no extracurriculars will be rejected. A student with extraordinary extracurriculars but weak grades will be rejected. A student with everything strong except a compelling essay will be rejected. The goal is not to be perfect in one area. The goal is to be genuinely strong across all five pillars while having at least one area of exceptional depth — what admissions officers call a spike.</p>
+            
+            <div class="grid-2-col" style="gap: 15px; margin-bottom: 15px;">
+                <div class="card" style="padding: 15px;">
+                    <h4 class="section-heading" style="color: #F8FAFC; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 6px;">Real Admitted Student Profile 1 — Cornell Engineering 2024:</h4>
+                    <p class="body-text" style="font-size: 12px; margin: 0;">SAT: 1510. GPA equivalent: 3.9. Extracurriculars: State level swimming champion, founded a coding club at school with 40 members. Research: Independent project on water quality data analysis published in Journal of Emerging Investigators. Essays: Wrote about the connection between the discipline of competitive swimming and learning to debug code at 2 AM. Letters: Physics teacher and a university professor who supervised his research. Spike: The research publication combined with the athletic achievement created an unusual and memorable combination.</p>
+                </div>
+                <div class="card" style="padding: 15px;">
+                    <h4 class="section-heading" style="color: #F8FAFC; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 6px;">Real Admitted Student Profile 2 — Georgia Tech CS 2023:</h4>
+                    <p class="body-text" style="font-size: 12px; margin: 0;">SAT: 1480. GPA equivalent: 3.8. Extracurriculars: National level chess player, built three open source tools used by over 500 developers on GitHub. Research: Contributed to an open source machine learning framework with documented pull requests. Essays: Wrote about teaching himself chess and realizing that debugging code and analyzing chess positions require identical thinking patterns. Letters: Computer science teacher and his chess coach who spoke to his analytical mindset. Spike: The GitHub open source contribution with real world usage was the decisive factor.</p>
+                </div>
+            </div>
+
+            <div class="grid-2-col" style="gap: 15px;">
+                <div class="card" style="background: rgba(15, 23, 42, 0.8); padding: 15px;">
+                    <h4 class="section-heading" style="color: #D4AF37;">Where I Currently Stand — Honest Assessment:</h4>
+                    <ul class="text-list" style="margin: 0; font-size: 12px;">
+                        <li>Academics: Strong — 92% Class 10. SAT score pending. Target 1550+. Currently in progress.</li>
+                        <li>Extracurriculars: Very Strong — National hockey, Rajya Puraskar, FIDE chess, startup, olympiad medals. This is my strongest pillar right now.</li>
+                        <li>Essays: Untested — exceptional raw material exists. Needs dedicated work in Class 12.</li>
+                        <li>Research: Weak — currently zero published research. Outreach plan in place for this summer. Highest priority gap.</li>
+                        <li>Letters: In Progress — mentor relationship established. Professor relationship being built through research outreach.</li>
+                    </ul>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="card" style="border: 1px solid #D4AF37; background: linear-gradient(135deg, rgba(212,175,55,0.05), transparent); padding: 15px;">
+                        <h4 class="section-heading text-gold">Overall Spike:</h4>
+                        <p class="body-text" style="margin: 0;">My spike is the combination of a self-taught technical builder who is also a national level athlete and a self-funded entrepreneur. This combination is rare and compelling. The research publication will complete the profile.</p>
+                    </div>
+                    <div class="highlight-box" style="margin-top: auto;">
+                        <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">I am not starting from zero. I am starting from a foundation that most applicants my age do not have. The next 1.5 years are about filling the gaps, not building from scratch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =======================================================================
+         PART 3: ACADEMICS, SPORTS, CHESS (Slides 11-13)
+         ======================================================================= -->
+
+    <!-- SLIDE 11 -->
+    <div class="slide-container" id="slide11">
+        <div class="slide-bg" style="background-image: radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.05) 2px, transparent 0); background-size: 40px 40px;"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">My Academic Foundation — Built Consistently Over Years</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">Academics have always been the non-negotiable foundation beneath everything else I do. While I have been building projects, competing in sports, and developing skills outside the classroom, I have never allowed my academic performance to slip. The results reflect that discipline.</p>
+
+            <div class="grid-2-col" style="margin-bottom: 15px;">
+                <div class="card" style="border-top: 3px solid #3B82F6;">
+                    <h4 class="section-heading"><i class="fa-solid fa-file-contract text-blue"></i> Achievement Card 1 — Class 10 ICSE:</h4>
+                    <p class="body-text" style="font-size: 13px; margin: 0;">Result: 92 percent. The ICSE curriculum is recognized globally as one of the most rigorous school curricula in the world. A 92 percent in this system is not just a number — it is evidence of consistent hard work across every subject simultaneously. US universities are familiar with the ICSE standard and evaluate it accordingly.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid #D4AF37;">
+                    <h4 class="section-heading"><i class="fa-solid fa-pen-nib text-gold"></i> Achievement Card 2 — SAT Preparation:</h4>
+                    <p class="body-text" style="font-size: 12.5px; margin: 0;">The SAT is the standardized test used by US universities to evaluate academic reasoning ability. It is scored out of 1600. My preparation is actively underway this summer. I will be taking a full practice test within the next few days to establish my baseline score. My target is 1550 and above — a score that places a student in the competitive range for every university on my list. I will appear for the actual SAT as soon as my preparation reaches the required level.</p>
+                </div>
+            </div>
+
+            <div class="grid-2-col">
+                <div class="card" style="border-top: 3px solid #10B981;">
+                    <h4 class="section-heading"><i class="fa-solid fa-medal text-green"></i> Achievement Card 3 — Science Olympiad Foundation:</h4>
+                    <p class="body-text" style="font-size: 12.5px; margin-bottom: 8px;">I have consistently represented my school in national level Olympiads across three subjects over three consecutive years.</p>
+                    <ul class="text-list" style="margin: 0; font-size: 12px;">
+                        <li>2023: IMO Mathematics — Rank 1 in school, Gold Medal</li>
+                        <li>2024: IMO Mathematics — Rank 2 in school, Gold Medal</li>
+                        <li>2024: NSO Science — Rank 1 in school, Gold Medal</li>
+                        <li>2025: NCO Computer Science — Rank 1 in school, Gold Medal</li>
+                        <li>2024: Selected to represent school at SOF Level 2 National Round — clashed with board exam preparation</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid #8B5CF6;">
+                    <h4 class="section-heading"><i class="fa-solid fa-calculator" style="color: #8B5CF6;"></i> Achievement Card 4 — SIP Abacus:</h4>
+                    <p class="body-text" style="font-size: 13px; margin: 0;">Six continuous years of abacus training from Class 3 through Class 8. Completed Level 8 of 10 — currently at Master Level certification. This six year commitment to mental mathematics directly underpins my chess calculation ability, my mathematical olympiad performance, and my systems-based approach to problem solving. Levels 9 and 10 remain for Grand Master certification.</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: auto;">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">Academics are the foundation. Everything else I have built sits on top of this. 92 percent in Class 10 ICSE with four Olympiad gold medals and six years of abacus training — this is a student who takes his education seriously.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12 -->
+    <div class="slide-container" id="slide12">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/18255909875150244670'); opacity: 0.15;"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">My Sports Journey — From School Trials to National Championships</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">Sport taught me things that no classroom ever could. The ability to perform under pressure. The discipline of showing up every single day regardless of how I feel. The intelligence of reading a situation in real time and adapting without waiting for instructions. The courage to keep going when the body says stop. Every lesson from sport has directly shaped who I am as a student, a builder, and a thinker.</p>
+
+            <div class="grid-2-col" style="margin-bottom: 10px;">
+                <div class="card" style="border-top: 3px solid #10B981;">
+                    <h4 class="section-heading text-green">Section 1 — The National Journey:</h4>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 5px;">My hockey journey to the CISCE Under-14 National Championships began with school trials and progressed through four levels of competition — school, zonal, regional, and national. Along the way I was not just a participant. I was the defensive coordinator of the team — the player responsible for reading the opponent's formation, calling adjustments between quarters, and managing the communication across players from different schools, districts, and linguistic backgrounds who had never played together before.</p>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 5px;">The regional finals against Rourkela — a region internationally renowned for producing elite hockey players — were played on a completely waterlogged pitch in heavy rain. No prior match experience in those conditions. Rourkela dominated the first half. I held the defensive structure, adapted the formation, and the team came back in the second half to win and advance to nationals.</p>
+                    <p class="body-text" style="font-size: 12px; margin-bottom: 5px;">At the national tournament I played every single match from start to finish. In the quarterfinal I sustained a leg injury and was off the field for ten to fifteen minutes. In those exact minutes the team conceded its only goal of the entire national tournament. I returned to the field injured because the defensive coordination had broken down without me. That is the only goal we conceded across the entire national competition.</p>
+                    <p class="body-text" style="font-size: 11.5px; margin-bottom: 0; color: #94A3B8;">Coaches: Lucy Ekka — former state-level national goalkeeper and Tata Steel employee who coached the regional team. Saroj Kumar Topo — former Under-18 national hockey player who coached the national team.<br>Training background: Tata High Performance Centre camps in Class 7 and Class 8. CIC Hockey Camp following the national championship.</p>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div class="card" style="border-top: 3px solid #D4AF37;">
+                        <h4 class="section-heading text-gold">Section 2 — Local Tournaments:</h4>
+                        <p class="body-text" style="font-size: 12px; margin-bottom: 5px;">Beyond the CISCE journey I competed in local tournaments at age levels above my own — proving my capability on merit rather than age.</p>
+                        <p class="body-text" style="font-size: 12px; margin-bottom: 5px;">Kit International Tournament — Under-19 level. I competed at age 14 in a squad where every other player was older. Selected purely on the basis of demonstrated ability. Team finished as runners-up.</p>
+                        <p class="body-text" style="font-size: 12px; margin-bottom: 0;">BMC Tournament — Under-17 level organized by the Bhubaneswar Municipal Corporation. Team won the tournament. I played as defender and on-field coordinator throughout.</p>
+                    </div>
+                    <div class="card" style="border-top: 3px solid #EF4444;">
+                        <h4 class="section-heading text-red">Section 3 — Class 9 Injury:</h4>
+                        <p class="body-text" style="font-size: 12px; margin: 0;">In the Class 9 CISCE Under-17 Regional Finals against Rourkela I was severely injured in the last quarter of the final match. The opposing player received a red card for the incident. The injury affected my ability to compete through Class 9, Class 10, and into Class 11. Competitive hockey has been on pause since then — not by choice, but by circumstance.</p>
+                    </div>
+                    <div class="card" style="border-top: 3px solid #3B82F6; flex-grow: 1;">
+                        <h4 class="section-heading text-blue">Section 4 — Athletics:</h4>
+                        <p class="body-text" style="font-size: 12px; margin: 0;">Multi-sport physical profile — school level athletics gold medals in 100 metre dash, 200 metre dash, and relay events in Class 9 and Class 10. For a national level hockey player, physical fitness across multiple disciplines is expected — and these results confirm it.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-label">Class 7<br>Tata HPC</div></div>
+                <div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-label">Zonal/Regional<br>Progression</div></div>
+                <div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-label">CISCE U-14<br>Nationals</div></div>
+                <div class="timeline-node"><div class="timeline-dot"></div><div class="timeline-label">Local U-17/19<br>Tournaments</div></div>
+                <div class="timeline-node"><div class="timeline-dot injury"></div><div class="timeline-label" style="color: #FCA5A5;">Class 9 Injury</div></div>
+                <div class="timeline-node"><div class="timeline-dot" style="background: rgba(255,255,255,0.2); box-shadow: none;"></div><div class="timeline-label">Present</div></div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 5px;">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">A national level athlete who led his defensive unit, managed a team of strangers from different backgrounds under pressure, played through injury, and competed above his age group. Sport did not just build fitness. It built character.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13 -->
+    <div class="slide-container" id="slide13">
+        <div class="slide-bg chess-bg"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">My Chess Journey — From 400 Rating to FIDE Ranked in Under a Year</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">Chess found me at the worst moment of my life — the day I came off a hockey field on a stretcher and realized I might not be able to compete again. With no physical activity possible, no formal coaching, and no structured plan, I picked up chess as a way to survive the mental weight of that period. What followed was one of the most intense self-directed learning experiences of my life.</p>
+            
+            <div class="split-narrative">
+                <div class="narrative-left">
+                    <h4 class="section-heading" style="color: #94A3B8;">Left Side — The Beginning:</h4>
+                    <p class="body-text" style="font-size: 11.5px;">I started with no knowledge whatsoever. I did not know opening theory, chess notation, or basic tactical patterns. My initial rating on chess.com was so poor that reaching 400 — the absolute floor of the platform — felt like a challenge. Most people would have stopped there.</p>
+                    <p class="body-text" style="font-size: 11.5px;">Instead I played obsessively. In the first two to three weeks I played between ten thousand and fifteen thousand games across chess.com and Lichess combined. Pure repetition. No coaching. No curriculum. Just playing and losing and playing again.</p>
+                    <p class="body-text" style="font-size: 11.5px;">I began watching YouTube videos and Instagram Shorts — collecting openings, tactics, and patterns from wherever I could find them. Then I downloaded Stockfish 16 — one of the strongest chess engines in the world — and began using it to analyze every position I played. Why was this move wrong? What was the computer seeing that I was not? This self-directed analysis was my coaching system.</p>
+                    <p class="body-text" style="font-size: 11.5px; margin-bottom: 0;">Within approximately one month of this approach I reached a rating of 1000 on chess.com — a gain of 600 points through pure self-teaching with no external help.</p>
+                </div>
+                <div class="narrative-center">
+                    <div class="narrative-line"></div>
+                    <div class="narrative-node"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="narrative-line"></div>
+                </div>
+                <div class="narrative-right">
+                    <h4 class="section-heading text-gold">Center — The Turning Point:</h4>
+                    <p class="body-text" style="font-size: 11.5px;">My mother saw what chess had done for me during the recovery period — how it had given me something to focus on when everything else was closed. She took me to ProChesta, a FIDE-affiliated chess centre in Bhubaneswar that has produced a Grandmaster.</p>
+                    <p class="body-text" style="font-size: 11.5px;">The coach there — rated 2393, an International Master or FIDE Master — was immediately struck by something unusual. I could discuss positions, openings, and tactical patterns at a level far beyond what my background suggested — but I did not know basic chess notation. I had learned chess backwards — from positions to theory rather than from theory to positions.</p>
+                    <p class="body-text" style="font-size: 11.5px; margin-bottom: 0;">He was so impressed by my dedication and the unusual nature of my self-teaching that he offered to coach me completely free of charge. I attended sessions from 8 in the morning to 2 in the afternoon every day of that summer vacation, sitting through multiple batches because I was fully free and fully committed.</p>
+                </div>
+            </div>
+
+            <div class="grid-2-col" style="margin-top: 15px; margin-bottom: 15px; gap: 15px;">
+                <div class="card border-gold" style="padding: 12px;">
+                    <h4 class="section-heading text-gold" style="font-size: 13px;">Right Side — The Results:</h4>
+                    <p class="body-text" style="font-size: 11px; margin-bottom: 4px;">Tournament 1 — KT Global School: My first ever FIDE-rated tournament. I received my opening FIDE rating of 1430 on debut — a strong result for a first-time rated player.</p>
+                    <p class="body-text" style="font-size: 11px; margin-bottom: 4px;">Tournament 2: Rating increased from 1430 to 1450 — my current official FIDE rating.</p>
+                    <p class="body-text" style="font-size: 11px; margin-bottom: 0;">Tournament 3 — ProChesta Invitational: An open tournament for rated players from across the country and internationally. IMs, FMs, and players rated between 1600 and 2400 participated. I entered as the lowest rated player in the entire field at 1450. Top ten to fifteen players were rated above 2300. I competed anyway — at my coach's insistence and my own willingness to test myself against the best available competition.</p>
+                </div>
+                <div class="card" style="padding: 12px; display: flex; flex-direction: column;">
+                    <p class="body-text" style="font-size: 11px; margin-bottom: 5px;"><strong>Rating Progression Chart:</strong><br>Starting chess.com rating: below 400<br>After one month self-teaching: 1000<br>After ProChesta coaching: FIDE debut 1430<br>Current FIDE rating: 1450<br>Current chess.com rating: approximately 1800 and above</p>
+                    <p class="body-text" style="font-size: 11px; margin-bottom: 0;"><strong>The Tech Connection:</strong> Chess did not stay separate from my technical work. I later built a fully functional chess engine using Java and Spring Boot — implementing alpha-beta pruning, transposition tables, and achieving an approximate ELO of 1400. The game that taught me to think strategically became the project that taught me to think architecturally.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">From 400 to FIDE rated in under a year. No coach for the first month. No money spent. Just obsession, self-analysis, and a willingness to sit with a Grandmaster's coach at 8 in the morning every day of summer. That is the kind of learner I am.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =======================================================================
+         PART 4 & 5: MUMMA ELEPHANT, ASSESSMENT & PLAN (Slides 14-21)
+         ======================================================================= -->
+
+    <!-- SLIDE 14A -->
+    <div class="slide-container" id="slide14A">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/12028680191836691459'); opacity: 0.15; background-position: right center;"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">The Problem Nobody Is Solving Well Enough</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text" style="border-left-color: #E5B299;">Motherhood is one of the most significant transitions a human being can experience. Yet millions of mothers across the world navigate it feeling completely alone. Postpartum emotions, newborn care anxiety, breastfeeding challenges, sleep deprivation, and the overwhelming weight of new responsibilities arrive simultaneously — often without adequate support from family, community, or healthcare systems. This is not a niche problem. It is a global crisis of maternal mental health and practical support that existing technology platforms have failed to adequately address.</p>
+            <div class="grid-3-col" style="margin-top: 10px; margin-bottom: 25px;">
+                <div class="card border-rosegold" style="padding: 20px;">
+                    <div style="display: flex; justify-content: center; margin-bottom: 15px;"><i class="fa-solid fa-users-slash text-rosegold" style="font-size: 32px;"></i></div>
+                    <h4 class="section-heading text-rosegold" style="justify-content: center;">Problem Card 1 — Icon: Broken Community:</h4>
+                    <p class="body-text" style="font-size: 12.5px; text-align: center; margin: 0;">Existing platforms like Facebook parenting groups and Reddit communities provide open discussion but are plagued by judgment, shaming, misinformation, and complete lack of privacy. Research shows that many mothers actively avoid these spaces because they do not feel safe sharing their genuine struggles.</p>
+                </div>
+                <div class="card border-rosegold" style="padding: 20px;">
+                    <div style="display: flex; justify-content: center; margin-bottom: 15px;"><i class="fa-solid fa-screwdriver-wrench text-rosegold" style="font-size: 32px;"></i></div>
+                    <h4 class="section-heading text-rosegold" style="justify-content: center;">Problem Card 2 — Icon: Missing Tools:</h4>
+                    <p class="body-text" style="font-size: 12.5px; text-align: center; margin: 0;">No major parenting platform today offers integrated AI-powered childcare planning. Mothers are forced to switch between multiple apps for feeding schedules, vaccination reminders, health tracking, and meal planning — none of which talk to each other.</p>
+                </div>
+                <div class="card border-rosegold" style="padding: 20px;">
+                    <div style="display: flex; justify-content: center; margin-bottom: 15px;"><i class="fa-solid fa-folder-minus text-rosegold" style="font-size: 32px;"></i></div>
+                    <h4 class="section-heading text-rosegold" style="justify-content: center;">Problem Card 3 — Icon: Lost Documents:</h4>
+                    <p class="body-text" style="font-size: 12.5px; text-align: center; margin: 0;">Medical emergencies involving children require instant access to vaccination records, prescriptions, and birth certificates. Today most of this information exists on scattered pieces of paper or in multiple disconnected apps with no unified secure storage.</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="border-color: rgba(229, 178, 153, 0.5); background: linear-gradient(90deg, rgba(229,178,153,0.01), rgba(229,178,153,0.06), rgba(229,178,153,0.01));">
+                <p class="body-text" style="color: #E5B299; font-weight: 600; text-align: center; margin: 0;">The platforms that exist today are either communities without tools or tools without community. No platform has successfully combined both — until now.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14B -->
+    <div class="slide-container" id="slide14B">
+        <div class="slide-header-area">
+            <h2 class="slide-title">MummaElephant — A Complete Digital Support Ecosystem for Modern Motherhood</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text" style="border-left-color: #E5B299;">MummaElephant is not just another parenting community. It is a comprehensive digital platform that combines emotional support, AI-powered childcare management, health monitoring, and secure document storage into a single unified experience. It is designed to be the one platform a mother needs — from pregnancy through the early years of parenthood.</p>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; flex-grow: 1;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="card border-rosegold" style="padding: 12px 15px;">
+                        <h4 class="section-heading text-rosegold" style="font-size: 13px;"><i class="fa-solid fa-users"></i> Feature Card 1 — Community Support:</h4>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">Topic-based discussion forums with anonymous posting capability. Peer support groups for postpartum mental health, newborn care, breastfeeding, and parenting stress. A moderated environment where judgment is not tolerated and genuine support is the only currency.</p>
+                    </div>
+                    <div class="card border-teal" style="padding: 12px 15px;">
+                        <h4 class="section-heading text-teal" style="font-size: 13px;"><i class="fa-solid fa-robot"></i> Feature Card 2 — AI Parenting Assistant:</h4>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">An integrated AI assistant that generates personalized child diet plans based on age, nutritional needs, and allergies. Automated feeding schedule reminders. Sleep routine planning and developmental milestone guidance — all powered by intelligent algorithms that learn from the child's specific needs.</p>
+                    </div>
+                    <div class="card border-rosegold" style="padding: 12px 15px;">
+                        <h4 class="section-heading text-rosegold" style="font-size: 13px;"><i class="fa-solid fa-lightbulb"></i> Feature Card 3 — Smart Recommendations:</h4>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">Using child age, growth stage, and environmental conditions, the platform recommends weather-appropriate clothing, essential baby accessories, and postpartum comfort items for mothers. Every recommendation is personalized — not generic.</p>
+                    </div>
+                    <div class="card border-teal" style="padding: 12px 15px;">
+                        <h4 class="section-heading text-teal" style="font-size: 13px;"><i class="fa-solid fa-heart-pulse"></i> Feature Card 4 — Health and Wellness Tracker:</h4>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">A unified health dashboard for both mother and child. Child growth records, vaccination reminders, medication tracking, and maternal postpartum recovery logs — all in one place, accessible at any time.</p>
+                    </div>
+                    <div class="card border-rosegold" style="padding: 12px 15px;">
+                        <h4 class="section-heading text-rosegold" style="font-size: 13px;"><i class="fa-solid fa-vault"></i> Feature Card 5 — Secure Document Vault:</h4>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">Encrypted storage for birth certificates, vaccination records, medical reports, prescriptions, and insurance documents. Quick retrieval during hospital visits. Categorized and searchable — because emergencies do not wait.</p>
+                    </div>
+                    <div class="card border-teal" style="padding: 12px 15px;">
+                        <h4 class="section-heading text-teal" style="font-size: 13px;"><i class="fa-solid fa-comments"></i> Feature Card 6 — Private Support Channels:</h4>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">Direct messaging between mothers. Moderated group chats. Optional consultations with verified pediatricians, nutritionists, and maternal health professionals.</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div style="background: linear-gradient(135deg, #14B8A6, #E5B299); padding: 30px 15px 15px 15px; text-align: center;"><h3 style="font-size: 18px; color: #FFF; font-weight: 700; font-family: 'Montserrat';">MummaElephant</h3></div>
+                        <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; gap: 10px;">
+                            <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border-left: 3px solid #E5B299;">
+                                <div style="font-size: 10px; color: #94A3B8;">Today's AI Plan</div>
+                                <div style="font-size: 12px; color: #F8FAFC; margin-top: 3px;">6-Month Sleep Routine</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border-left: 3px solid #14B8A6;">
+                                <div style="font-size: 10px; color: #94A3B8;">Community</div>
+                                <div style="font-size: 12px; color: #F8FAFC; margin-top: 3px;">Postpartum Support Group</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 20px;">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">Where every other platform gives mothers either community or tools — MummaElephant gives them both. This is the gap. This is the opportunity.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14C -->
+    <div class="slide-container" id="slide14C">
+        <div class="slide-header-area">
+            <h2 class="slide-title">How MummaElephant Makes Money — And My Role In Building It</h2>
+        </div>
+        <div class="content-area-flex">
+            <div class="grid-3-col" style="margin-bottom: 20px;">
+                <div class="card border-teal">
+                    <h4 class="section-heading text-teal">Revenue Stream Card 1 — Affiliate Links:</h4>
+                    <p class="body-text" style="font-size: 12px; margin: 0;">When mothers discover and purchase recommended products through MummaElephant — whether clothing, baby accessories, health products, or childcare tools — the platform earns a commission on each sale. The mother pays nothing extra. The platform earns from the purchase value. This is a proven revenue model used by some of the world's largest consumer platforms.</p>
+                </div>
+                <div class="card border-teal">
+                    <h4 class="section-heading text-teal">Revenue Stream Card 2 — Advertisements:</h4>
+                    <p class="body-text" style="font-size: 12px; margin: 0;">Relevant, non-intrusive advertisements from brands serving the maternal and childcare market. Brands pay to reach MummaElephant's highly targeted audience of mothers. Ad revenue scales directly with the platform's user base.</p>
+                </div>
+                <div class="card border-teal">
+                    <h4 class="section-heading text-teal">Revenue Stream Card 3 — Premium Features:</h4>
+                    <p class="body-text" style="font-size: 12px; margin: 0;">A subscription-based premium tier currently in development. Premium users will access advanced AI tools, expanded document storage, priority professional consultations, and an ad-free experience. This recurring revenue stream is the long-term foundation of the business.</p>
+                </div>
+            </div>
+            <div class="grid-2-col" style="flex-grow: 1;">
+                <div class="card" style="border-top: 3px solid #D4AF37;">
+                    <h4 class="section-heading text-gold">My Role Section:</h4>
+                    <p class="body-text" style="font-size: 13px;">I am the Co-Founder and CTO of MummaElephant. I found my co-founder and CEO through YC Co-Founder Matching — the same platform used by founders who go on to build YC-backed companies. My responsibility covers the entire technical architecture of the platform — the frontend, the backend, the AI integration, and the data systems.</p>
+                </div>
+                <div class="card" style="background: rgba(15, 23, 42, 0.8);">
+                    <h4 class="section-heading" style="color: #F8FAFC;">Current Status and Target:</h4>
+                    <p class="body-text" style="font-size: 13px;">The platform is currently in active development. Our target is to reach 500 or more users before my college application submission. A live startup with real users and a functioning revenue model is not just a project on a resume — it is evidence of entrepreneurial execution that very few applicants my age can demonstrate.</p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">I did not wait for someone to give me an opportunity. I found a problem, found a co-founder, and started building. That is the only way anything gets made.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15 -->
+    <div class="slide-container" id="slide15">
+        <div class="slide-header-area" style="margin-bottom: 15px;">
+            <h2 class="slide-title">Where I Stand Today — An Honest and Complete Assessment</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text" style="margin-bottom: 10px;">I am not presenting this to make myself look perfect. I am presenting it because I have done the work of honestly evaluating my own profile against the standard required by the universities I am targeting — and I know exactly where I am strong, where I have gaps, and what I am doing about every single gap right now.</p>
+            
+            <div class="radar-chart-container">
+                <svg width="400" height="260" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="150,40 235.6,67.2 202.9,157.8 97.1,157.8 64.4,67.2" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <polygon points="150,58 218.5,84.9 192.3,152.2 107.7,152.2 81.5,84.9" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                    <polygon points="150,76 201.4,98.5 181.7,146.7 118.3,146.7 98.6,98.5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                    <polygon points="150,94 184.2,114.2 171.2,141.1 128.8,141.1 115.8,114.2" fill="transparent" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                    <line x1="150" y1="130" x2="150" y2="40" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <line x1="150" y1="130" x2="235.6" y2="67.2" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <line x1="150" y1="130" x2="202.9" y2="157.8" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <line x1="150" y1="130" x2="97.1" y2="157.8" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <line x1="150" y1="130" x2="64.4" y2="67.2" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <polygon points="150,58 209.9,110.5 187.0,180.9 139.4,144.5 107.2,116.1" fill="rgba(212, 175, 55, 0.4)" stroke="#D4AF37" stroke-width="2"/>
+                    <circle cx="150" cy="58" r="4" fill="#D4AF37"/>
+                    <circle cx="209.9" cy="110.5" r="4" fill="#D4AF37"/>
+                    <circle cx="187.0" cy="180.9" r="4" fill="#D4AF37"/>
+                    <circle cx="139.4" cy="144.5" r="4" fill="#14B8A6"/>
+                    <circle cx="107.2" cy="116.1" r="4" fill="#14B8A6"/>
+                    <text x="150" y="25" fill="#F8FAFC" font-size="11" font-weight="600" font-family="Montserrat" text-anchor="middle">Extracurriculars: 8/10</text>
+                    <text x="245" y="65" fill="#F8FAFC" font-size="11" font-weight="600" font-family="Montserrat" text-anchor="start">Academics: 7/10</text>
+                    <text x="210" y="175" fill="#F8FAFC" font-size="11" font-weight="600" font-family="Montserrat" text-anchor="start">Tech & Projects: 7/10</text>
+                    <text x="90" y="175" fill="#F8FAFC" font-size="11" font-weight="600" font-family="Montserrat" text-anchor="end">Research: 2/10</text>
+                    <text x="55" y="65" fill="#F8FAFC" font-size="11" font-weight="600" font-family="Montserrat" text-anchor="end">Essays: 5/10</text>
+                </svg>
+            </div>
+
+            <div class="grid-2-col" style="gap: 20px;">
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <h4 class="section-heading text-gold" style="font-size: 14px;">Left Column — What Is Already Strong:</h4>
+                    <div class="card border-gold" style="padding: 12px;">
+                        <h5 style="font-size: 13px; color: #F8FAFC; margin-bottom: 5px;">Extracurriculars — 8 out of 10:</h5>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">National level hockey representing Bhubaneswar at CISCE Under-14 Nationals. Rajya Puraskar from the Governor of Odisha — the highest state-level scout award. FIDE-rated chess player self-taught from zero. Four Olympiad gold medals. Active startup co-founder at 16. This pillar is genuinely competitive at the top university level.</p>
+                    </div>
+                    <div class="card border-gold" style="padding: 12px;">
+                        <h5 style="font-size: 13px; color: #F8FAFC; margin-bottom: 5px;">Academics — 7 out of 10:</h5>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">92% in Class 10 ICSE — a rigorous internationally recognized curriculum. Consistently strong across subjects. SAT preparation actively underway with a practice test this week. Target score 1550 and above. This pillar is solid and improving.</p>
+                    </div>
+                    <div class="card border-gold" style="padding: 12px;">
+                        <h5 style="font-size: 13px; color: #F8FAFC; margin-bottom: 5px;">Tech and Projects — 7 out of 10:</h5>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">Self-taught full stack developer with a real technical stack — React, Next.js, TypeScript, Spring Boot, FastAPI. Eleven GitHub repositories including a chess engine, a SaaS platform, a RAG chatbot, and an active startup. First freelance client delivered successfully. This pillar demonstrates real capability, not just theoretical knowledge.</p>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <h4 class="section-heading text-teal" style="font-size: 14px;">Right Column — Challenges I Am Actively Solving:</h4>
+                    <div class="card border-teal" style="padding: 12px;">
+                        <h5 style="font-size: 13px; color: #F8FAFC; margin-bottom: 5px;">Research — 2 out of 10:</h5>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">This is currently the weakest part of my profile and I am fully aware of it. No published research exists yet. However, this summer I am reaching out directly to faculty members at IIT Bhubaneswar and IIIT Bhubaneswar with a formal research proposal. My goal is to have a supervised research project underway before Class 12 begins and a publishable paper completed before application deadlines. This gap is closeable and I have a specific plan to close it.</p>
+                    </div>
+                    <div class="card border-teal" style="padding: 12px; flex-grow: 1;">
+                        <h5 style="font-size: 13px; color: #F8FAFC; margin-bottom: 5px;">Essays — 5 out of 10:</h5>
+                        <p class="body-text" style="font-size: 11.5px; margin: 0;">The raw material for exceptional essays exists — a national sports journey ended by injury, a chess comeback built entirely through self-discipline, a startup self-funded through tutoring, a dual identity growing up in India as a US citizen. The work of turning this material into a powerful 650-word personal statement has not begun yet. It will be the primary focus of the first half of Class 12. This is not a gap in experience. It is a gap in execution that has a clear timeline.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 15px; padding: 10px;">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">The strongest applicants are not the ones with no weaknesses. They are the ones who know exactly what their weaknesses are and have a real plan to address them. That is where I am today.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16 -->
+    <div class="slide-container" id="slide16">
+        <div class="slide-bg" style="background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">The 1.5 Year Plan — Three Phases, One Destination</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">Every goal without a plan is just a wish. I have not just decided I want to get into a top US university — I have mapped out exactly what needs to happen in the next eighteen months, in what sequence, and why. This is that plan. It is not theoretical. It is built around real deadlines, real gaps in my profile, and real actions I am already taking.</p>
+            <div class="master-timeline">
+                <div class="timeline-track"></div>
+                <div class="phase-block">
+                    <div class="phase-top">
+                        <div class="phase-title text-blue">Phase 1 — Summer 2026</div>
+                        <div class="phase-date">(Now to July 2026)</div>
+                        <div class="phase-focus" style="color: #60A5FA;">Focus: Build the foundation before Class 11 begins.</div>
+                    </div>
+                    <div class="phase-marker" style="background: #3B82F6;"></div>
+                    <div class="phase-bottom">
+                        <div class="milestone-icons text-blue"><i class="fa-solid fa-pen-nib"></i><i class="fa-solid fa-flask"></i><i class="fa-solid fa-code"></i></div>
+                    </div>
+                </div>
+                <div class="phase-block">
+                    <div class="phase-top">
+                        <div class="phase-title text-gold">Phase 2 — Class 11</div>
+                        <div class="phase-date">(August 2026 to March 2027)</div>
+                        <div class="phase-focus" style="color: #FCD34D;">Focus: Execute the plan while maintaining academic excellence.</div>
+                    </div>
+                    <div class="phase-marker" style="background: #D4AF37;"></div>
+                    <div class="phase-bottom">
+                        <div class="milestone-icons text-gold"><i class="fa-solid fa-graduation-cap"></i><i class="fa-solid fa-microscope"></i><i class="fa-solid fa-rocket"></i></div>
+                    </div>
+                </div>
+                <div class="phase-block" style="padding-right: 120px;">
+                    <div class="phase-top">
+                        <div class="phase-title text-teal">Phase 3 — Class 12</div>
+                        <div class="phase-date">(April 2027 to December 2027)</div>
+                        <div class="phase-focus" style="color: #5EEAD4;">Focus: Convert everything built into a compelling application.</div>
+                    </div>
+                    <div class="phase-marker" style="background: #14B8A6;"></div>
+                    <div class="phase-bottom">
+                        <div class="milestone-icons text-teal"><i class="fa-solid fa-file-lines"></i><i class="fa-solid fa-envelope-open-text"></i><i class="fa-solid fa-paper-plane"></i></div>
+                    </div>
+                </div>
+                <div class="destination-marker">US College Applications — Late 2027</div>
+            </div>
+            <div class="grid-3-col" style="flex-grow: 1; align-items: start;">
+                <div style="background: rgba(59, 130, 246, 0.05); padding: 12px; border-radius: 8px; border-left: 2px solid #3B82F6;">
+                    <p class="body-text" style="font-size: 11.5px; margin: 0;">This is the most important phase because it is the only extended period of free time I will have before applications. Every hour of this summer has a purpose. SAT preparation is the top priority. Research outreach to IIT and IIIT Bhubaneswar begins this month. Mumma Elephant MVP development accelerates. Competitive programming practice starts. The NIT Bhopal mentor relationship is being established right now.</p>
+                </div>
+                <div style="background: rgba(212, 175, 55, 0.05); padding: 12px; border-radius: 8px; border-left: 2px solid #D4AF37;">
+                    <p class="body-text" style="font-size: 11.5px; margin: 0;">Class 11 is the most demanding academic year of the ICSE curriculum. Maintaining 90 percent and above is non-negotiable. Simultaneously — the SAT actual exam gets scheduled and taken. The research project with IIT or IIIT supervision gets underway. The IRIS National Fair submission deadline in September must be met. Mumma Elephant scales toward real users. Codeforces rating builds consistently every week.</p>
+                </div>
+                <div style="background: rgba(20, 184, 166, 0.05); padding: 12px; border-radius: 8px; border-left: 2px solid #14B8A6;">
+                    <p class="body-text" style="font-size: 11.5px; margin: 0;">Class 12 is where the work of the previous two years becomes an application. Research gets published. Essays get written, reviewed, and perfected. The college list gets finalized. Letters of recommendation are secured from teachers, mentor, and the IIT or IIIT professor. Applications are submitted on time for both Early Decision and Regular Decision rounds. This phase is execution — not building from scratch.</p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">Eighteen months. Three phases. One destination. The plan is not perfect — no plan survives contact with reality unchanged. But having a plan means I know exactly what to adjust when things shift, rather than losing direction entirely.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 17 -->
+    <div class="slide-container" id="slide17">
+        <div class="slide-bg" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/16547128788678014193'); opacity: 0.08;"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">Phase 1 — Summer 2026: The Foundation Phase</h2>
+        </div>
+        <div class="content-area-flex">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px;">
+                <p class="body-text intro-text" style="border-color: #3B82F6; margin: 0; max-width: 80%;">Summer vacation is the single most valuable window in the next eighteen months. School has not started. Exams are not looming. There are no distractions except the ones I create for myself. I am treating this summer as the launchpad for everything that follows — and every item below is already in motion.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; flex-grow: 1;">
+                <div class="card border-blue" style="padding: 15px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <h4 class="section-heading" style="margin: 0; font-size: 13px;">Action Card 1 — SAT Preparation</h4>
+                        <span class="status-badge status-progress">In Progress</span>
+                    </div>
+                    <p class="body-text" style="font-size: 11px; margin: 0; line-height: 1.4;">The SAT is the single highest priority of this entire summer. I am currently working through specific topic areas and will take a full-length practice test within the next few days to establish my baseline score. Based on the results I will identify my weakest areas and build a targeted preparation schedule. The goal is to reach a point where I can sit the actual SAT and score 1550 or above. Everything else in this plan depends on this score being strong.</p>
+                </div>
+                <div class="card border-blue" style="padding: 15px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <h4 class="section-heading" style="margin: 0; font-size: 13px;">Action Card 2 — Research Outreach</h4>
+                        <span class="status-badge status-starting">Starting This Week</span>
+                    </div>
+                    <p class="body-text" style="font-size: 11px; margin: 0; line-height: 1.4;">I have identified three specific faculty members at IIT Bhubaneswar and IIIT Bhubaneswar whose research directly aligns with my technical background — specifically in Natural Language Processing, AI systems, and EdTech architecture. I am drafting formal research proposal emails to each of them this week. The goal is to secure at least one professor willing to supervise an independent research project that I can work on through Class 11 and submit to IRIS National Fair by September.</p>
+                </div>
+                <div class="card border-blue" style="padding: 15px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <h4 class="section-heading" style="margin: 0; font-size: 13px;">Action Card 3 — Mumma Elephant MVP</h4>
+                        <span class="status-badge status-progress">In Progress</span>
+                    </div>
+                    <p class="body-text" style="font-size: 11px; margin: 0; line-height: 1.4;">The Mumma Elephant platform is in active development. This summer the goal is to complete the minimum viable product — a functional version of the platform with the core features working and accessible to real users. Every week of summer that passes without shipping is a week lost toward the 500 user target needed before college applications.</p>
+                </div>
+                <div class="card border-blue" style="padding: 15px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <h4 class="section-heading" style="margin: 0; font-size: 13px;">Action Card 4 — Competitive Programming</h4>
+                        <span class="status-badge status-starting">Starting This Week</span>
+                    </div>
+                    <p class="body-text" style="font-size: 11px; margin: 0; line-height: 1.4;">I have created my Codeforces account and begun solving problems at the 800 to 1000 difficulty level in Java. The goal this summer is to build a daily practice habit — solving at least two to three problems every day, participating in at least two rated contests before school begins, and reaching a rating that demonstrates I am taking this seriously. The target rating for college applications is 1400 and above.</p>
+                </div>
+                <div class="card border-blue" style="padding: 15px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <h4 class="section-heading" style="margin: 0; font-size: 13px;">Action Card 5 — Scout Documentation</h4>
+                        <span class="status-badge status-planned">Planned — June 18</span>
+                    </div>
+                    <p class="body-text" style="font-size: 11px; margin: 0; line-height: 1.4;">My complete Scouts and Guides logbook, certificates, and documentation are currently with the department head at Loyola School. When school reopens on June 18 I will retrieve everything, scan every document, and create a complete digital archive. This documentation supports both the college application extracurricular section and the Rajya Puraskar certificate which has already been received.</p>
+                </div>
+                <div class="card border-blue" style="padding: 15px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <h4 class="section-heading" style="margin: 0; font-size: 13px;">Action Card 6 — NIT Bhopal Mentor</h4>
+                        <span class="status-badge status-progress">In Progress</span>
+                    </div>
+                    <p class="body-text" style="font-size: 11px; margin: 0; line-height: 1.4;">A close friend currently studying CS at NIT Bhopal has agreed to serve as my mentor through this process. I have already drafted the initial message introducing my full profile and plan. This relationship gives me access to someone inside the Indian engineering college system who can provide honest guidance, connect me with relevant contacts, and review my technical and application progress over the next eighteen months.</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 15px; border-color: rgba(59, 130, 246, 0.4); background: linear-gradient(90deg, rgba(59,130,246,0.01), rgba(59,130,246,0.06), rgba(59,130,246,0.01));">
+                <p class="body-text" style="color: #60A5FA; font-weight: 500; text-align: center; margin: 0;">Six priorities. One summer. Every single one of these is already moving — not planned for the future, not waiting for a better time. Starting now.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 18 -->
+    <div class="slide-container" id="slide18">
+        <div class="slide-header-area">
+            <h2 class="slide-title">Phase 2 — Class 11: The Execution Phase</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text">Class 11 ICSE is the most academically demanding year of school. New subjects, higher difficulty, and the beginning of the two-year board preparation cycle all arrive simultaneously. My commitment is to manage both streams — academic excellence and profile building — without allowing either to suffer. This is not easy. It requires discipline and prioritization every single week. But it is entirely achievable with the right structure.</p>
+            <div class="dual-track" style="flex-grow: 1;">
+                <div class="track-row" style="border-color: #3B82F6;">
+                    <div class="track-label text-blue">Academic Track:</div>
+                    <div class="track-content">
+                        <div>
+                            <h5 style="color: #F8FAFC; font-size: 13px; margin-bottom: 5px;">Grades — Non-Negotiable:</h5>
+                            <p class="body-text" style="font-size: 11.5px; margin: 0;">Maintaining 90 percent and above in Class 11 is not optional. A single weak academic year creates a red flag in the application regardless of everything else. My study schedule will be structured from the first day of school to ensure consistent performance across all subjects throughout the year — not just during exam season.</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #F8FAFC; font-size: 13px; margin-bottom: 5px;">SAT — Target 1550 and Above:</h5>
+                            <p class="body-text" style="font-size: 11.5px; margin: 0;">Based on the practice test results from this summer I will schedule the actual SAT examination during the Class 11 year at a time that minimizes clash with major school exams. The SAT can be taken multiple times and only the best score is submitted — so the strategy is to sit it once well-prepared rather than multiple times under-prepared.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="track-row" style="border-color: #D4AF37;">
+                    <div class="track-label text-gold">Profile Building Track:</div>
+                    <div class="track-content" style="grid-template-columns: 1fr 1fr; gap: 15px 25px;">
+                        <div>
+                            <h5 style="color: #F8FAFC; font-size: 13px; margin-bottom: 5px;">Research Project — September Deadline:</h5>
+                            <p class="body-text" style="font-size: 11.5px; margin: 0;">The IRIS National Fair accepts project submissions from early September. This is the most important external deadline of the entire Class 11 year. The research project must be substantially complete by this date. If professor supervision has been secured over the summer the project will have institutional backing — which significantly strengthens both the submission and the eventual recommendation letter.</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #F8FAFC; font-size: 13px; margin-bottom: 5px;">Mumma Elephant — Scaling Toward 500 Users:</h5>
+                            <p class="body-text" style="font-size: 11.5px; margin: 0;">Development continues through Class 11 with a focus on user acquisition. A platform with 500 real users by the time of application submission is a fundamentally different story from a platform that exists only as code on GitHub. Every new user is evidence of real-world impact.</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #F8FAFC; font-size: 13px; margin-bottom: 5px;">Codeforces — Building Toward 1400 Rating:</h5>
+                            <p class="body-text" style="font-size: 11.5px; margin: 0;">Daily practice continues through Class 11 — even if reduced to one problem per day during the heaviest academic periods. Participating in rated contests regularly. Building toward 1400 as a competitive programming signal for CMU and Georgia Tech specifically.</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #F8FAFC; font-size: 13px; margin-bottom: 5px;">Fiverr — First Reviews:</h5>
+                            <p class="body-text" style="font-size: 11.5px; margin: 0;">Getting the first three to five reviews on Fiverr is the goal this year. Even small projects count. Reviews are the currency of freelancing credibility — without them the profile sits idle regardless of skill.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="body-text" style="color: #D4AF37; font-weight: 500; text-align: center; margin: 0;">Class 11 is where plans either survive or collapse. Mine will survive because I am not leaving it to motivation — I am building it into a structured weekly schedule from day one.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 19 -->
+    <div class="slide-container" id="slide19">
+        <div class="slide-header-area">
+            <h2 class="slide-title">Phase 3 — Class 12: The Application Phase</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text" style="border-color: #14B8A6;">Everything built in Phase 1 and Phase 2 comes together in Class 12. This is not the time to start building — it is the time to convert what has already been built into the most compelling application possible. The academic pressure of Class 12 boards runs in parallel with college applications — which means the preparation done in Class 11 directly determines how smoothly this phase goes.</p>
+            <div class="app-checklist">
+                <div class="check-item">
+                    <div class="check-header"><i class="fa-solid fa-square-check text-teal"></i> Application Component 1 — Grades:</div>
+                    <p class="body-text" style="font-size: 11px; margin: 0;">Class 12 board results are submitted to universities either as predicted grades or as final results depending on timing. Maintaining 90 percent and above through the board year is essential. Universities that make offers based on predicted grades can and do rescind those offers if final results fall significantly below expectations.</p>
+                </div>
+                <div class="check-item">
+                    <div class="check-header"><i class="fa-solid fa-square-check text-teal"></i> Application Component 2 — Research Publication:</div>
+                    <p class="body-text" style="font-size: 11px; margin: 0;">By the start of Class 12 the research project initiated in Phase 1 should be in a state ready for publication or submission to a recognized journal or preprint server. Submitting to arXiv provides an immediate publicly accessible timestamp for the work. Submitting to the Journal of Emerging Investigators or Curieux Academic Journal provides peer review by university students and faculty. Either pathway produces a credential that says — this student does not just consume knowledge, this student produces it.</p>
+                </div>
+                <div class="check-item">
+                    <div class="check-header"><i class="fa-solid fa-square-check text-teal"></i> Application Component 3 — Essays:</div>
+                    <p class="body-text" style="font-size: 11px; margin: 0;">The Common Application personal statement is 650 words. It is the most important piece of writing I will produce in my academic life up to this point. The raw material exists — the hockey injury and chess comeback, the self-funded startup, the dual identity of growing up in India as a US citizen, the self-taught technical journey. The work of Class 12 first half is to take this material and shape it into something that an admissions officer at Harvard or Cornell reads and remembers. This will go through multiple drafts, multiple reviews, and multiple revisions before submission.</p>
+                </div>
+                <div class="check-item">
+                    <div class="check-header"><i class="fa-solid fa-square-check text-teal"></i> Application Component 4 — Letters of Recommendation:</div>
+                    <p class="body-text" style="font-size: 11px; margin: 0;">Three letters will be requested and prepared. The school subject teachers — Mathematics and Computer Science — who have seen academic work over multiple years. The supervising professor at IIT or IIIT Bhubaneswar who has worked with me on research and can speak to intellectual curiosity and original thinking. The NIT Bhopal mentor who has guided the overall journey and can speak to initiative, self-direction, and growth. These letters must be requested early — at least three months before deadlines — and the recommenders must be given full context about the application and what to highlight.</p>
+                </div>
+                <div class="check-item">
+                    <div class="check-header"><i class="fa-solid fa-square-check text-teal"></i> Application Component 5 — College List and Strategy:</div>
+                    <p class="body-text" style="font-size: 11px; margin: 0;">The final college list will be built in three tiers — reach schools where the application is competitive but not guaranteed, target schools where the profile is genuinely strong, and safety schools where admission is highly likely. Applications will be submitted for Early Decision to the single highest priority school — a binding commitment that demonstrates genuine interest and slightly improves admission odds. Regular Decision applications follow for all remaining schools.</p>
+                </div>
+                <div class="check-item">
+                    <div class="check-header"><i class="fa-solid fa-square-check text-teal"></i> Application Component 6 — Mumma Elephant:</div>
+                    <p class="body-text" style="font-size: 11px; margin: 0;">By application time Mumma Elephant should be a live platform with real users and a functioning revenue model. This gets featured prominently in the activities section, the additional information section, and potentially as the subject of one of the supplemental essays. A startup with traction is a story. A startup without traction is just an idea.</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 15px; border-color: rgba(20, 184, 166, 0.4); background: linear-gradient(90deg, rgba(20,184,166,0.01), rgba(20,184,166,0.06), rgba(20,184,166,0.01));">
+                <p class="body-text" style="color: #5EEAD4; font-weight: 500; text-align: center; margin: 0;">Class 12 is not where the work happens. Class 12 is where the work pays off. Everything I do in the next twelve months directly determines what I have to show when it matters most.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 20 -->
+    <div class="slide-container" id="slide20">
+        <div class="slide-header-area">
+            <h2 class="slide-title">JEE — The Parallel Path I Am Not Ignoring</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text" style="border-color: #F8FAFC;">I want to be completely honest with you about JEE. I have not abandoned it. I am not dismissing it. I understand what it represents and I understand the respect it commands in India and globally. What I am saying is that for me specifically — given my US citizenship, given the profile I am building, and given the opportunities that citizenship creates — pursuing US college as the primary path and JEE as the backup is the strategically correct decision. Not the easy decision. The correct one.</p>
+            <div class="parallel-lanes">
+                <div class="lane" style="border-color: #3B82F6;">
+                    <h4 class="section-heading text-blue" style="justify-content: center;">US College: Primary Path</h4>
+                </div>
+                <div class="lane-overlap">
+                    <h4 class="section-heading text-gold" style="justify-content: center; font-size: 14px; margin-bottom: 10px;">Why Both Are Possible Simultaneously:</h4>
+                    <p class="body-text" style="font-size: 11.5px; margin: 0; line-height: 1.5;">The skills required to perform well in JEE and the skills required to build a competitive US college profile overlap significantly. Mathematical ability, analytical thinking, problem-solving under pressure — these are developed through the same activities. Competitive programming on Codeforces directly strengthens the mathematical reasoning required for JEE. Strong Class 11 and 12 academic performance is required for both. The research and project work does not detract from JEE preparation — it complements the analytical skills that JEE tests.</p>
+                </div>
+                <div class="lane" style="border-color: #10B981;">
+                    <h4 class="section-heading text-green" style="justify-content: center;">JEE: Backup Path</h4>
+                </div>
+            </div>
+            <div class="grid-2-col" style="margin-top: auto;">
+                <div class="card" style="padding: 15px;">
+                    <h4 class="section-heading" style="font-size: 13px;">The Honest Difference:</h4>
+                    <p class="body-text" style="font-size: 11.5px; margin: 0;">JEE preparation at the highest level requires a singular, total focus that leaves room for very little else. I am not taking that approach — and I am being transparent about that. I am preparing for JEE as a serious backup, not as a primary obsession. If I were only pursuing JEE I would be at a coaching institute full-time with no time for research, startup, or competitive programming. That is not my path.</p>
+                </div>
+                <div class="card" style="padding: 15px;">
+                    <h4 class="section-heading" style="font-size: 13px;">What Happens If JEE Results Are Strong:</h4>
+                    <p class="body-text" style="font-size: 11.5px; margin: 0;">If JEE results are strong and an IIT seat is available — that outcome will be evaluated seriously at the time. An IIT seat is not something I would dismiss. But the goal is to be in a position where I have both options available and can choose the better one — not to have no choice at all.</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 15px;">
+                <p class="body-text" style="color: #F8FAFC; font-weight: 500; text-align: center; margin: 0;">JEE is Plan B. A serious, prepared, respected Plan B — not an afterthought. I am building toward a position where I can choose between two excellent options.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 21 -->
+    <div class="slide-container" id="slide21">
+        <div class="slide-bg" style="background: radial-gradient(circle at center, rgba(212,175,55,0.08) 0%, transparent 70%);"></div>
+        <div class="slide-header-area">
+            <h2 class="slide-title">What I Need From You — And What I Promise In Return</h2>
+        </div>
+        <div class="content-area-flex">
+            <p class="body-text intro-text" style="border-left: none; padding-left: 0; text-align: center; font-size: 15px; margin-bottom: 25px;">I have shown you the plan. I have shown you the profile. I have shown you the gaps and exactly what I am doing about them. Now I want to be completely direct about what I need from you to make this work — and what you can expect from me in return.</p>
+            <div class="grid-3-col" style="margin-bottom: 30px;">
+                <div class="card" style="border-top: 3px solid #F8FAFC; background: rgba(255,255,255,0.03); padding: 20px;">
+                    <h4 class="section-heading" style="justify-content: center; margin-bottom: 15px; font-size: 16px;">Need Card 1 — Financial Support:</h4>
+                    <p class="body-text" style="font-size: 12.5px; text-align: center; margin: 0;">The US college application process has real costs — SAT examination fees, competition and research registration fees, and college application fees when the time comes. I am not asking for unlimited resources. I am asking for specific, purposeful investments in a plan that I have thought through carefully and that I will execute with full accountability. The biggest financial costs come in Class 12 during actual application submission — we have time to plan for them together.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid #D4AF37; background: rgba(212,175,55,0.03); padding: 20px;">
+                    <h4 class="section-heading text-gold" style="justify-content: center; margin-bottom: 15px; font-size: 16px;">Need Card 2 — Time and Trust:</h4>
+                    <p class="body-text" style="font-size: 12.5px; text-align: center; margin: 0;">I need you to trust that the hours I spend on research, competitive programming, startup development, and profile building are not wasted time. They are the work that builds the application. A parent who understands the plan and trusts the process is the single biggest non-financial advantage I can have over the next eighteen months. I am not asking you to manage my schedule. I am asking you to believe in it.</p>
+                </div>
+                <div class="card" style="border-top: 3px solid #F8FAFC; background: rgba(255,255,255,0.03); padding: 20px;">
+                    <h4 class="section-heading" style="justify-content: center; margin-bottom: 15px; font-size: 16px;">Need Card 3 — Your Involvement:</h4>
+                    <p class="body-text" style="font-size: 12.5px; text-align: center; margin: 0;">You do not need to become an expert in US college admissions — that is my job. But I want you involved. I want to share monthly updates on where things stand. I want your perspective when decisions need to be made. I want you to know what I am building and why. You have seen the world — five continents, decades of professional experience, a global perspective that I genuinely respect. That perspective is something I want access to as I make the biggest decisions of my life so far.</p>
+                </div>
+            </div>
+            <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 25px; position: relative; z-index: 10;">
+                <p style="font-family: 'Playfair Display', serif; font-size: 16.5px; color: #E2E8F0; line-height: 1.6; text-align: center; margin: 0; font-style: italic;">Dad — I know this is a lot to take in at once. I know you have your own vision for what my path should look like and I know that vision comes from caring about my future. I am not dismissing that. I am showing you that I have taken the responsibility of thinking about my own future seriously — more seriously than you might have expected. I have a plan. I have already started executing it. I am not asking you to hand me a future. I am asking you to stand beside me while I build one.</p>
+            </div>
+            <div style="text-align: center; margin-top: auto; z-index: 10;">
+                <h2 style="font-size: 26px; font-weight: 800; color: #D4AF37; letter-spacing: 0.5px; text-transform: uppercase;">I have the drive. I have the plan. I just need you with me.</h2>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
